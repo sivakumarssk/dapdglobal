@@ -14,7 +14,7 @@ export default function Page() {
 
   const speakerApi = async () => {
     try {
-      const response = await axios.get("https://admin.dapdglobal.org/api/cancellation");
+      const response = await axios.get("https://admin.acmdcongress.com/api/cancellation");
       console.log(response, 'ghnfgh');
       setCancellation(response.data);
     } catch (error) {

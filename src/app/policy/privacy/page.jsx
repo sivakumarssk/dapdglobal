@@ -14,7 +14,7 @@ export default function Page() {
 
   const speakerApi = async () => {
     try {
-      const response = await axios.get("https://admin.dapdglobal.org/api/privacy");
+      const response = await axios.get("https://admin.acmdcongress.com/api/privacy");
       console.log(response, 'ghnfgh');
       setPrivacy(response.data);
     } catch (error) {

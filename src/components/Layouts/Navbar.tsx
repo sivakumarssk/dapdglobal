@@ -18,13 +18,11 @@ const Navbar: React.FC = () => {
     setMenu(!menu);
   };
 
-  const [homeData, setHomeData] = useState<HomeData | null>(null); 
-  const [dynamicMenus, setDynamicMenus] = useState([]);
+  const [homeData, setHomeData] = useState<HomeData | null>(null);
 
   const homeApi = async (): Promise<void> => {
     try {
-      const response = await axios.get("https://admin.dapdglobal.org/api/");
-      // console.log(response,'ghnfgh');
+      const response = await axios.get("https://admin.acmdcongress.com/api/");
       setHomeData(response.data);
     } catch (error: any) {
       console.error(error);
@@ -32,22 +30,8 @@ const Navbar: React.FC = () => {
     }
   };
 
-  const fetchDynamicMenus = async () => {
-    try {
-      const response = await axios.get('https://admin.dapdglobal.org/api/menus');
-      // return response.data.menus;
-      setDynamicMenus(response.data.menus)
-    } catch (error) {
-      console.error("Error fetching dynamic menus:", error);
-      return [];
-    }
-  };
-
-  // console.log(homeData);
-  
   useEffect(()=>{
     homeApi()
-    fetchDynamicMenus()
   },[])
 
   useEffect(() => {
@@ -119,12 +103,6 @@ const menus = [
         label: "Abstract",
         link: "/abstract/",
       },
-      {
-        label: "Past Events",
-        link: "#",
-        submenu: dynamicMenus,
-      },
-    
       {
         label: "Guidelines",
         link: "#",
@@ -313,7 +291,7 @@ const menus = [
           <div className="container" style={{maxWidth:'1400px'}}>
             <Link href="/" className="navbar-brand">
               <Image
-                src={homeData?.logo ? `https://admin.dapdglobal.org${homeData.logo}` : '/images/own/proxima.png'}
+                src={homeData?.logo ? `https://admin.acmdcongress.com${homeData.logo}` : '/images/own/proxima.png'}
                 alt="logo"
                 width={257}
                 height={257}

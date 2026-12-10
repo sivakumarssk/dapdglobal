@@ -39,7 +39,7 @@ const SpeakersThree: React.FC<MainBannerProps> = ({data}) => {
               <div className="col-lg-3 col-sm-6" key={index}>
                 <div className="single-speakers" style={{marginBottom:'20px'}}>
                   <Image
-                    src={`https://admin.dapdglobal.org${speaker.image}`}
+                    src={`https://admin.acmdcongress.com${speaker.image}`}
                     alt={speaker.name}
                     width={300}
                     height={350}

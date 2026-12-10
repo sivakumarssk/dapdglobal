@@ -8,7 +8,7 @@ export default function Page() {
 
   useEffect(() => {
     // Redirect to external admin URL
-    router.push("https://admin.dapdglobal.org");
+    router.push("https://admin.acmdcongress.com");
   }, [router]);
 
   return (

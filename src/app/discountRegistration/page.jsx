@@ -35,7 +35,7 @@ export default function PlansPage() {
 
   const guideApi = async () => {
     try {
-      const response = await axios.get("https://admin.dapdglobal.org/api/guide-plans");
+      const response = await axios.get("https://admin.acmdcongress.com/api/guide-plans");
       console.log(response, 'ghnfgh');
       setGuide(response.data);
     } catch (error) {
@@ -93,7 +93,7 @@ useEffect(()=>{
       };
 
       // Send data to the backend
-      const response = await axios.post("https://admin.dapdglobal.org/api/register-and-pay", {
+      const response = await axios.post("https://admin.acmdcongress.com/api/register-and-pay", {
         formData,
         selectedPlan: selectedPlanDetails,
         lineItems: [
@@ -323,7 +323,7 @@ useEffect(()=>{
                 createOrder={async (data, actions) => {
                   try {
                     const response = await axios.post(
-                      "https://admin.dapdglobal.org/api/create-paypal-order",
+                      "https://admin.acmdcongress.com/api/create-paypal-order",
                       {
                         formData,
                         selectedPlan: {
@@ -341,12 +341,12 @@ useEffect(()=>{
                 }}
                 onApprove={async (data) => {
                   try {
-                    const response = await axios.post("https://admin.dapdglobal.org/api/capture-paypal-order", {
+                    const response = await axios.post("https://admin.acmdcongress.com/api/capture-paypal-order", {
                       orderID: data.orderID,
                     });
                 
                     if (response.data) {
-                      window.location.replace("https://dapdglobal.org/payment/success");
+                      window.location.replace("https://acmdcongress.com/payment/success");
                       alert("Payment Successful!");
                     } else {
                       alert("Payment failed. Please try again.");

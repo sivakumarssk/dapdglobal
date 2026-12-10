@@ -16,10 +16,10 @@ const AgendaPage = () => {
     useEffect(() => {
         const fetchAgendas = async () => {
             try {
-                const response = await axios.get("https://admin.dapdglobal.org/api/getAgenda");
+                const response = await axios.get("https://admin.acmdcongress.com/api/getAgenda");
                 setAgendas(response.data.agendas || []);
                 if (response.data.agendas?.length) {
-                    setSelectedPdf(`https://admin.dapdglobal.org${response.data.agendas[0].pdf}`); // Set the first PDF as default
+                    setSelectedPdf(`https://admin.acmdcongress.com${response.data.agendas[0].pdf}`); // Set the first PDF as default
                 }
             } catch (error) {
                 console.error("Error fetching agendas:", error);
@@ -31,7 +31,7 @@ const AgendaPage = () => {
     }, []);
 
     const handleDateClick = (pdfUrl) => {
-        setSelectedPdf(`https://admin.dapdglobal.org${pdfUrl}`);
+        setSelectedPdf(`https://admin.acmdcongress.com${pdfUrl}`);
     };
 
     console.log(selectedPdf);

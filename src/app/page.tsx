@@ -5,7 +5,6 @@ import MainBanner from "@/components/HomeDefault/MainBanner";
 import AboutUsContent from "@/components/HomeDefault/AboutUsContent";
 import WhyUs from "@/components/Common/WhyUs";
 import Speakers from "@/components/HomeDefault/Speakers";
-import EventSchedules from "@/components/HomeDefault/EventSchedules";
 import FunFact from "@/components/Common/FunFact";
 import Register from "@/components/HomeDefault/Register";
 import Partner from "@/components/Common/Partner";
@@ -17,7 +16,6 @@ import Topics from "@/components/HomeDefault/Topics";
 import Speakerskey from "@/components/HomeDefault/Speakerskey";
 import axios from "axios";
 import { useEffect, useState } from "react";
-import ImageGallery from "@/components/HomeDefault/ImageGallery";
 
 interface HomeData {
   // Define the structure of the expected data from the API response
@@ -28,12 +26,10 @@ interface HomeData {
 export default function Home() {
 
   const [homeData, setHomeData] = useState<HomeData>({});
-  const [imageData, setImageData] = useState<any>({});
 
   const homeApi = async (): Promise<void> => {
     try {
-      const response = await axios.get("https://admin.dapdglobal.org/api/");
-      // console.log(response,'ghnfgh');
+      const response = await axios.get("https://admin.acmdcongress.com/api/");
       setHomeData(response.data);
     } catch (error: any) {
       console.error(error);
@@ -41,22 +37,8 @@ export default function Home() {
     }
   };
 
-  const imageApi = async (): Promise<void> => {
-    try {
-      const response = await axios.get("https://admin.dapdglobal.org/api/event-with-images");
-      console.log(response,'ghnfgh');
-      setImageData(response.data);
-    } catch (error: any) {
-      console.error(error);
-      alert(error.response?.data?.error || "An error occurred");
-    }
-  };
-
-  // console.log(homeData);
-  
   useEffect(()=>{
     homeApi()
-    imageApi()
   },[])
 
   return (
@@ -76,11 +58,6 @@ export default function Home() {
 
       <WhyUs />
       
-
-      <EventSchedules data={homeData} />
-
-      <ImageGallery data={imageData || []}/>
-
 
       {/* <FunFact /> */}
 

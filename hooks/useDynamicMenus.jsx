@@ -7,7 +7,7 @@ export const useDynamicMenus = () => {
   useEffect(() => {
     const fetchDynamicMenus = async () => {
       try {
-        const response = await axios.get("https://admin.dapdglobal.org/api/menus"); // Replace with your dynamic menu API
+        const response = await axios.get("https://admin.acmdcongress.com/api/menus"); // Replace with your dynamic menu API
         setDynamicMenus(response.data.menus || []);
       } catch (error) {
         console.error("Error fetching dynamic menus:", error);

@@ -16,7 +16,7 @@ const ContactInfo: React.FC = () => {
 
   const homeApi = async (): Promise<void> => {
     try {
-      const response = await axios.get("https://admin.dapdglobal.org/api/");
+      const response = await axios.get("https://admin.acmdcongress.com/api/");
       // console.log(response,'ghnfgh');
       setHomeData(response.data);
     } catch (error: any) {

@@ -15,10 +15,10 @@ interface MainBannerProps {
 const AboutUsContent: React.FC<MainBannerProps>  = ({data}) => {
 
   const getFullImageUrl = (path?: string): string => {
-    return path ? `https://admin.dapdglobal.org${path}` : "/images/own/a1.jpg";
+    return path ? `https://admin.acmdcongress.com${path}` : "/images/own/a1.jpg";
   };
   
-  // {console.log(`https://admin.dapdglobal.org${data.aboutImage1}`)}
+  // {console.log(`https://admin.acmdcongress.com${data.aboutImage1}`)}
   // console.log(data);
   
   return (

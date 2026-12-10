@@ -28,7 +28,7 @@ export default function Page() {
 
   useEffect(() => {
     try {
-      axios.get("https://admin.dapdglobal.org/api/getPlans").then((response) => setPlans(response.data));
+      axios.get("https://admin.acmdcongress.com/api/getPlans").then((response) => setPlans(response.data));
       
     } catch (error) {
       console.log(error);
@@ -58,7 +58,7 @@ const handleFileChange = (e) => {
 
 
   const handleSubmit = () => {
-    axios.post("https://admin.dapdglobal.org/api/api/register", formData).then(() => alert("Registration successful!"));
+    axios.post("https://admin.acmdcongress.com/api/api/register", formData).then(() => alert("Registration successful!"));
   };
 
   return (

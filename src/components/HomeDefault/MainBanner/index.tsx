@@ -26,7 +26,7 @@ const MainBanner: React.FC<MainBannerProps> = ({ data }) => {
       <div
         className="main-banner"
         style={{
-          backgroundImage: `url(https://admin.dapdglobal.org${data?.backgroundImage})`,
+          backgroundImage: `url(https://admin.acmdcongress.com${data?.backgroundImage})`,
           backgroundSize: 'cover'
         }}
       >

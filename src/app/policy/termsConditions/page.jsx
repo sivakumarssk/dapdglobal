@@ -14,7 +14,7 @@ export default function Page() {
 
   const speakerApi = async () => {
     try {
-      const response = await axios.get("https://admin.dapdglobal.org/api/termsConditions");
+      const response = await axios.get("https://admin.acmdcongress.com/api/termsConditions");
       console.log(response, 'ghnfgh');
       setTermsConditions(response.data);
     } catch (error) {

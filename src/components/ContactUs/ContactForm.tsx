@@ -28,7 +28,7 @@ const ContactForm: React.FC = () => {
     setFeedback(null);
 
     try {
-      const response = await fetch("https://admin.dapdglobal.org/api/addContact", {
+      const response = await fetch("https://admin.acmdcongress.com/api/addContact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
